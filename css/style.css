@@ -361,7 +361,7 @@ img {
   font-size: 22px;
   line-height: 1.48;
   margin-bottom: 29px;
-  white-space: nowrap;
+  white-space: normal;
   letter-spacing: .1em;
 }
 
@@ -374,13 +374,25 @@ img {
 
 .profile-name .furigana {
   font-size: 21px;
-  letter-spacing: .18em;
-  display: block;
+  letter-spacing: 0;
+  text-align: center;
 }
 
 .profile-name p {
   font-size: 32px;
   letter-spacing: .1em;
+}
+
+.profile-name .profile-full-name {
+  display: flex;
+  gap: 1em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.profile-full-name ruby {
+  ruby-align: center;
+  ruby-position: over;
 }
 
 .profile-name>span {
@@ -461,9 +473,7 @@ img {
   width: 33px;
   height: 37px;
   object-fit: contain;
-}
-
-.dark-leaf {
+  /* Use the same leaf tint for all three consultation steps. */
   filter: saturate(2.9) hue-rotate(52deg) brightness(.72);
 }
 
@@ -683,6 +693,7 @@ img {
 
 .footer-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 15px;
@@ -698,11 +709,21 @@ img {
 }
 
 .footer-nav .footer-mini {
-  background: var(--accent);
-  color: #fff;
-  border: 2px solid var(--sage);
-  border-radius: 10px;
-  padding: 8px 13px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 174px;
+  max-width: 100%;
+  min-height: 44px;
+  background: var(--mint);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 28px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: .02em;
 }
 
 /* position: fixed は、ページではなく画面を基準に位置を固定します。 */
@@ -724,19 +745,64 @@ img {
 }
 
 .floating-actions-inner {
-  max-width: 1130px;
+  max-width: 620px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 32px;
 }
 
 .floating-actions .cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   min-height: 61px;
   padding: 10px 16px;
   font-size: clamp(18px, 2.1vw, 30px);
   letter-spacing: .08em;
+}
+
+/* A 2.8-second diagonal sheen, followed by a pause within each 10-second cycle. */
+.floating-actions .cta::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -50%;
+  left: 0;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg,
+    rgba(245, 255, 242, 0) 0%,
+    rgba(245, 255, 242, .08) 24%,
+    rgba(245, 255, 242, .32) 46%,
+    rgba(255, 255, 255, .48) 50%,
+    rgba(245, 255, 242, .32) 54%,
+    rgba(245, 255, 242, .08) 76%,
+    rgba(245, 255, 242, 0) 100%);
+  pointer-events: none;
+  opacity: 0;
+  /* Lead with the lower edge so the sheen passes from lower-left to upper-right. */
+  transform: translate(-120%, 14%) skewX(18deg);
+  animation: consultation-sheen 10s linear infinite;
+}
+
+@keyframes consultation-sheen {
+  0% {
+    opacity: 0;
+    transform: translate(-120%, 14%) skewX(18deg);
+  }
+  4%, 24% { opacity: 1; }
+  28%, 100% {
+    opacity: 0;
+    transform: translate(240%, -14%) skewX(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-actions .cta::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 .floating-actions p {
@@ -744,22 +810,7 @@ img {
   margin-top: 5px;
 }
 
-.child-link {
-  min-height: 61px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  background: var(--accent);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(18px, 1.8vw, 26px);
-  letter-spacing: .055em;
-  font-weight: 600;
-}
-
-/* 追従部分だけは、狭い画面でも2つとも見える配置にします。 */
+/* Keep the single primary action compact on small screens. */
 @media (max-width: 700px) {
   .floating-actions {
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
@@ -770,13 +821,12 @@ img {
     gap: 10px;
   }
 
-  .floating-actions .cta,
-  .child-link {
+  .floating-actions .cta {
     min-height: 48px;
   }
 
   .footer {
-    padding-bottom: 220px;
+    padding-bottom: 180px;
   }
 }
 
@@ -1558,8 +1608,7 @@ body.top-page {
   .top-page .flow-card:nth-of-type(2) .check-list li { white-space: normal; }
   .top-page .check-list li::before { left: -28px; top: 0; font-size: 26px; }
   .top-page .check-list br,
-  .top-page .flow-note br,
-  .top-page .visit-note br { display: none; }
+  .top-page .flow-note br { display: none; }
   .top-page .flow-note { position: static; margin-top: auto; font-size: 18px; padding: 12px; }
   .top-page .flow-arrow { border-top-width: 15px; border-bottom-width: 15px; border-left-width: 25px; }
   .top-page .visit-note { grid-column: 1 / -1; font-size: 18px; }
@@ -1666,7 +1715,7 @@ body.top-page {
   .top-page .faq-grid { width: calc(100% - 40px); max-width: 445px; grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
   .top-page .faq-grid > a,
   .top-page .faq-grid > .faq-card-wide { grid-column: auto; min-height: 112px; font-size: 18px; padding: 20px 16px; }
-  .top-page .footer { padding-inline: 20px; padding-bottom: 260px; }
+  .top-page .footer { padding-inline: 20px; padding-bottom: 180px; }
   .top-page .footer-nav { gap: 12px; margin-top: 32px; white-space: normal; }
   .top-page .footer-nav > * { font-size: 14px; padding: 8px; }
 }
@@ -1698,4 +1747,32 @@ body.top-page {
   letter-spacing: .01em;
   white-space: normal;
   text-align: center;
+}
+
+/* Child consultation is a secondary entrance, separate from the fixed CTA. */
+.top-page .header-consult.header-child {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 174px;
+  width: 174px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--mint);
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .top-page .header-consult.header-child {
+    width: 100%;
+    max-width: 174px;
+    font-size: 13px;
+  }
 }
