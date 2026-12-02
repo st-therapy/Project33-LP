@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="410" viewBox="0 0 1440 410" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="color" x1="0" y1="0" x2="0" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7ce79"/>
+      <stop offset=".33" stop-color="#ffe6b3"/>
+      <stop offset=".66" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#fffaf2"/>
+    </linearGradient>
+    <!-- Preserve the upper wave; soften only the edge meeting the section below. -->
+    <clipPath id="upper-edge">
+      <path d="M 0 130 C 165 14 203 89 333 120 C 518 166 658 89 866 43 C 1120 -16 1250 16 1440 36 V 410 H 0 Z"/>
+    </clipPath>
+    <filter id="feather" x="-160" y="-160" width="1760" height="730" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <mask id="lower-fade" x="0" y="0" width="1440" height="410" maskUnits="userSpaceOnUse">
+      <path fill="white" filter="url(#feather)" d="M -160 -160 H 1600 V 260 H 1440 C 1203 150 1065 234 874 274 C 579 337 378 364 150 289 C 94 267 42 354 0 409 H -160 Z"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#upper-edge)">
+    <!-- Fade into the page color, not the darker photograph behind this wave. -->
+    <path fill="#fffaf2" d="M 0 0 H 1440 V 410 H 0 Z"/>
+    <path fill="url(#color)" mask="url(#lower-fade)" d="M 0 0 H 1440 V 410 H 0 Z"/>
+  </g>
+</svg>

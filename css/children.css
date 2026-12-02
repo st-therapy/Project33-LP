@@ -1,0 +1,161 @@
+/* Child-page theme only. Shared adult layout and behavior remain in style.css. */
+.children-page {
+  --paper: #fffaf2;
+  --mint: #fff3d9;
+  --panel: #fffdf7;
+  --ink: #3c3026;
+  --accent: #985323;
+  --line: var(--accent);
+  --deep: var(--accent);
+  --sage: var(--accent);
+  --light-border: var(--accent);
+}
+
+.children-page .brand small { margin-top: 6px; font-size: 14px; color: var(--accent); }
+.children-page .hero { height: auto; display: block; padding-bottom: 130px; background: linear-gradient(150deg, #fffaf2 30%, #fff0cf 100%); }
+.children-page .header-bar {
+  position: relative; top: auto; left: auto; right: auto;
+  width: calc(100% - 80px); max-width: 1280px; margin: 0 auto; padding: 28px 0;
+  display: grid; grid-template-columns: 154px minmax(0, 1fr) auto; gap: 16px 24px;
+}
+.children-page .header-bar > .brand-link { grid-column: 1; grid-row: 1 / 3; }
+.children-page .header-consult { grid-column: 2; grid-row: 1; justify-self: end; }
+.children-page .header-phone { grid-column: 3; grid-row: 1; }
+.children-page .header-nav { grid-column: 2 / 4; grid-row: 2; justify-content: flex-end; flex-wrap: wrap; margin-left: 0; gap: 10px 18px; }
+.children-page .header-nav a { font-size: 16px; padding-inline: 6px; }
+.children-page .children-hero-layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; width: calc(100% - 100px); max-width: 1234px; margin: 44px auto 0; }
+.children-page .hero-copy { position: relative; top: auto; left: auto; width: 100%; max-width: none; margin: 0; }
+.children-page .hero-lead { font-size: clamp(17px, 1.55vw, 22px); text-align: left; color: var(--accent); font-weight: 600; }
+.children-page .hero-copy h1 { margin: 26px 0; font-size: clamp(25px, 2.45vw, 35px); line-height: 1.75; letter-spacing: .015em; }
+.children-page .hero-copy h1 > span { display: block; }
+.children-page .hero-message { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.9; }
+.children-page .children-hero-intro { margin-top: 24px; font-size: 17px; line-height: 1.9; }
+.children-page .children-hero-intro p + p { margin-top: 16px; }
+.children-page .hero-consult { width: 100%; max-width: 560px; margin-top: 28px; }
+.children-page .cta { flex-wrap: wrap; height: auto; min-height: 60px; padding: 14px 18px; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: .01em; }
+.children-page .cta > span { display: inline-block; }
+.children-page .hero-wave { top: auto; bottom: -60px; height: 190px; background-image: url('../assets/children-hero-wave.svg'); }
+
+/* Explicit placeholder, ready for an img element without changing the layout. */
+.children-page .children-photo-placeholder { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; margin: 0; overflow: hidden; border-radius: 48% 48% 38% 42%; background: linear-gradient(145deg, #ffe3a3, #ffedc8 55%, #f8cfa8); border: 1px solid #e8bc78; }
+.children-page .children-photo-placeholder > img { width: 100%; height: 100%; object-fit: cover; }
+.children-page .placeholder-shapes { position: absolute; inset: 0; opacity: .65; }
+.children-page .placeholder-shapes i { position: absolute; display: block; border-radius: 50%; background: #fffaf2; }
+.children-page .placeholder-shapes i:nth-child(1) { width: 52%; aspect-ratio: 1; left: -12%; top: 14%; }
+.children-page .placeholder-shapes i:nth-child(2) { width: 34%; aspect-ratio: 1; right: -4%; bottom: 12%; background: #f1b76d; }
+.children-page .placeholder-shapes i:nth-child(3) { width: 19%; aspect-ratio: 1; right: 20%; top: 12%; background: #f6c75c; }
+.children-page .children-photo-placeholder figcaption { position: relative; padding: 20px; text-align: center; color: #754a2c; font-size: 18px; }
+.children-page .children-photo-placeholder small { display: block; margin-top: 10px; font-size: 14px; }
+
+.children-page .services, .children-page .about, .children-page .price, .children-page .faq { height: auto; }
+.children-page .section-heading { padding-inline: 20px; }
+.children-page .section-heading > p { color: var(--accent); font-size: 22px; }
+.children-page .section-heading h2 { font-size: clamp(24px, 2.5vw, 36px); }
+.children-page .services { padding: 28px 0 120px; }
+.children-page .service-grid, .children-page .about-layout, .children-page .flow-grid { width: calc(100% - 80px); max-width: 1234px; margin-inline: auto; }
+.children-page .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
+.children-page .service-card, .children-page .service-card:nth-child(even) { height: auto; min-height: 156px; padding: 26px 32px; gap: 28px; }
+.children-page .service-card img, .children-page .service-card:nth-child(3) img { flex: 0 0 72px; width: 72px; height: 80px; transform: none; filter: none; }
+.children-page .service-card > div { min-width: 0; }
+.children-page .service-card h3 { font-size: clamp(20px, 1.7vw, 24px); white-space: normal; letter-spacing: .02em; }
+.children-page .service-card p { font-size: 17px; letter-spacing: .025em; line-height: 1.7; }
+
+.children-page .about { padding: 0 0 220px; }
+.children-page .about-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 48px; margin-top: 64px; align-items: start; }
+.children-page .profile-photo { height: auto; aspect-ratio: 409 / 558; }
+.children-page .profile-photo img { width: 201.71%; top: -26.52%; left: -43.28%; }
+.children-page .about-text { min-width: 0; letter-spacing: .02em; }
+.children-page .about-text h3 { margin: 0 0 30px; font-size: clamp(25px, 2.3vw, 33px); line-height: 1.65; letter-spacing: .02em; }
+.children-page .about-text > p { margin-bottom: 24px; font-size: 18px; line-height: 1.95; white-space: normal; letter-spacing: .025em; }
+.children-page .about-text > p br { display: inline; }
+.children-page .profile-name { margin: 40px 0 24px; flex-wrap: wrap; gap: 16px 28px; }
+.children-page .qualifications { width: 100%; padding: 16px; gap: 12px; background: var(--mint); }
+.children-page .qualifications span { font-size: 15px; padding: 8px 12px; white-space: normal; }
+
+.children-page .price { padding: 0 0 110px; }
+.children-page .price-wave { top: -190px; height: 330px; background-image: url('../assets/children-price-wave.svg'); }
+.children-page .flow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; gap: 24px; align-items: stretch; margin-top: 64px; }
+.children-page .flow-card { display: flex; flex-direction: column; height: auto; min-width: 0; padding: 28px 24px; }
+.children-page .flow-card h3 { font-size: 23px; gap: 12px; margin-bottom: 26px; white-space: normal; }
+.children-page .children-step { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--mint); color: var(--accent); font: 600 18px/1 var(--sans); }
+.children-page .flow-label { height: auto; min-height: 86px; margin-bottom: 20px; gap: 12px; }
+.children-page .flow-label h4 { font-size: 24px; line-height: 1.5; white-space: normal; }
+.children-page .flow-label h4 small { font-size: 16px; font-weight: 500; }
+.children-page .flow-label img, .children-page .flow-card:nth-of-type(2) .flow-label img { width: 48px; height: 54px; object-fit: contain; }
+.children-page .flow-card .fee { width: 100%; height: auto; min-height: 50px; max-width: none; margin: 0 0 24px; padding: 8px 12px; gap: 12px; flex-wrap: wrap; }
+.children-page .fee strong { font-size: 30px; }
+.children-page .children-flow-copy { font-size: 17px; line-height: 1.9; letter-spacing: .01em; }
+.children-page .children-flow-copy p + p, .children-page .children-flow-copy ul + p { margin-top: 18px; }
+.children-page .step-lead { font-weight: 600; color: var(--accent); }
+.children-page .children-questions { margin: 18px 0 0; padding-left: 1.3em; }
+.children-page .children-questions li + li { margin-top: 6px; }
+.children-page .children-caution { font-size: 15px; line-height: 1.8; }
+.children-page .children-visit { position: relative; z-index: 1; width: calc(100% - 80px); max-width: 960px; margin: 36px auto 0; padding: 24px; background: var(--mint); font-size: 18px; line-height: 1.9; letter-spacing: .01em; }
+.children-page .children-visit h3 { font-size: 21px; margin-bottom: 12px; }
+.children-page .price-contact { width: calc(100% - 80px); max-width: 772px; margin-top: 36px; }
+.children-page .price-contact .cta { font-size: clamp(18px, 2vw, 26px); padding: 18px; }
+
+.children-page .faq { padding: 0 0 100px; }
+.children-page .children-faq { list-style: none; padding: 0; width: calc(100% - 80px); max-width: 1234px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px auto 0; }
+.children-page .children-faq > li { display: flex; align-items: center; justify-content: center; min-height: 144px; padding: 24px; border: 1px solid var(--accent); border-radius: 21px; background: var(--mint); text-align: left; font-size: 19px; line-height: 1.8; }
+.children-page .footer { padding-inline: 24px; }
+.children-page .children-contact-phone { display: block; width: fit-content; margin: 24px auto 0; font-size: 24px; color: var(--accent); }
+.children-page .footer-nav { flex-wrap: wrap; gap: 14px; white-space: normal; }
+.children-page .floating-actions { background: rgba(255, 250, 242, .97); }
+.children-page .floating-actions .cta { font-size: clamp(17px, 1.8vw, 25px); }
+.children-page .floating-actions p { font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 1100px) {
+  .children-page .children-hero-layout { gap: 32px; width: calc(100% - 64px); }
+  .children-page .hero-copy h1 { font-size: 27px; }
+  .children-page .service-card, .children-page .service-card:nth-child(even) { padding: 24px; gap: 20px; }
+  .children-page .service-card img, .children-page .service-card:nth-child(3) img { flex-basis: 56px; width: 56px; height: 64px; }
+  .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 40px; }
+  .children-page .profile-photo { width: min(100%, 360px); justify-self: center; }
+  .children-page .flow-grid { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+  .children-page .flow-card { padding: 32px; }
+  .children-page .flow-card .fee { max-width: 360px; margin-inline: auto; }
+  .children-page .children-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .children-page .header-bar { width: calc(100% - 32px); grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 20px 0; }
+  .children-page .header-phone { grid-column: 2; grid-row: 2; font-size: clamp(15px, 4vw, 21px); }
+  .children-page .header-nav { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .children-page .header-nav a { font-size: 14px; }
+  .children-page .brand small { font-size: 12px; }
+  .children-page .hero { padding-bottom: 100px; }
+  .children-page .children-hero-layout { grid-template-columns: minmax(0, 1fr); width: calc(100% - 40px); margin-top: 24px; gap: 32px; }
+  .children-page .hero-copy h1 { font-size: clamp(23px, 5.7vw, 30px); line-height: 1.7; margin: 20px 0; }
+  .children-page .hero-lead { font-size: 16px; }
+  .children-page .hero-message { font-size: 18px; }
+  .children-page .children-hero-intro { font-size: 16px; }
+  .children-page .children-photo-placeholder { width: 100%; max-width: 445px; aspect-ratio: 5 / 4; justify-self: center; border-radius: 36px; }
+  .children-page .hero-wave { height: 150px; bottom: -50px; }
+  .children-page .section-heading > p { font-size: 19px; }
+  .children-page .services { padding-bottom: 80px; }
+  .children-page .service-grid, .children-page .about-layout, .children-page .flow-grid, .children-page .children-faq { width: calc(100% - 40px); margin-top: 40px; }
+  .children-page .service-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .children-page .service-card, .children-page .service-card:nth-child(even) { min-height: 132px; padding: 20px 16px; gap: 16px; }
+  .children-page .service-card img, .children-page .service-card:nth-child(3) img { flex-basis: 44px; width: 44px; height: 52px; }
+  .children-page .service-card h3 { font-size: 18px; }
+  .children-page .service-card p { font-size: 16px; }
+  .children-page .about { padding-bottom: 150px; }
+  .children-page .about-text > p { font-size: 17px; }
+  .children-page .about-text h3 { font-size: 25px; }
+  .children-page .qualifications { padding: 12px; gap: 8px; }
+  .children-page .qualifications span { font-size: 14px; }
+  .children-page .price { padding-bottom: 80px; }
+  .children-page .price-wave { top: -130px; height: 230px; }
+  .children-page .flow-card { padding: 24px 18px; }
+  .children-page .flow-card h3 { font-size: 21px; }
+  .children-page .flow-label h4 { font-size: 23px; }
+  .children-page .children-flow-copy { font-size: 16px; }
+  .children-page .children-visit, .children-page .price-contact { width: calc(100% - 40px); }
+  .children-page .children-visit { padding: 20px 16px; font-size: 16px; }
+  .children-page .children-visit h3 { font-size: 20px; }
+  .children-page .children-faq { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .children-page .children-faq > li { min-height: 120px; font-size: 18px; padding: 20px 16px; }
+  .children-page .faq { padding-bottom: 70px; }
+  .children-page .footer { padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="660" viewBox="0 0 1440 660" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="color" x1="0" y1="0" x2="0" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8d99a"/>
+      <stop offset=".61" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#fffaf2"/>
+    </linearGradient>
+    <clipPath id="upper-edge">
+      <path d="M 0 0 C 180 20 425 144 697 215 C 1097 317 1249 235 1340 254 C 1386 260 1420 275 1440 284 V 660 H 0 Z"/>
+    </clipPath>
+    <filter id="feather" x="-200" y="-200" width="1840" height="1060" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <!-- Extend beyond both sides to avoid fading the page's left and right edges. -->
+    <mask id="lower-fade" x="0" y="0" width="1440" height="660" maskUnits="userSpaceOnUse">
+      <path fill="white" filter="url(#feather)" d="M -200 -200 H 1640 V 709 L -200 261 Z"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#upper-edge)">
+    <path fill="url(#color)" mask="url(#lower-fade)" d="M 0 0 H 1440 V 660 H 0 Z"/>
+  </g>
+</svg>
