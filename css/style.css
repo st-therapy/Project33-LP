@@ -888,8 +888,11 @@ img {
 }
 
 /* The detail pages are built as text and individual assets, not flattened screenshots. */
+.sub-body { min-width: 0; }
+
 .subpage {
-  width: 1440px;
+  width: 100%;
+  max-width: 1440px;
   min-height: var(--page-height);
   margin: 0 auto;
   position: relative;
@@ -1958,41 +1961,94 @@ body.top-page {
 }
 
 /* Page-specific photo framing for the six adult service details. */
+.detail-page.detail-1,
+.detail-page.detail-5 { min-height: 0; }
+.detail-page.detail-1 .detail-panel,
+.detail-page.detail-5 .detail-panel { min-height: 0; }
+
 @media (min-width: 701px) {
-  .detail-page.detail-1 { min-height: 0; }
   .detail-page.detail-1 .detail-panel { min-height: 0; padding-bottom: 40px; }
   .detail-1 .detail-banner { border-radius: 35px; overflow: hidden; }
+  /* Reflect around the centre so the photo still covers both rounded edges. */
+  .detail-1 .detail-banner img { transform-origin: 50% 62%; }
   .detail-1 .detail-banner .banner-title { left: auto; right: 0; width: 35%; }
 
-  .detail-2 .detail-banner { background: #f4eee5; }
-  .detail-2 .detail-banner img { transform: scale(.94); transform-origin: center; object-position: center top; }
+  /* A wider frame than the source needs a title-side fade to pull back without stretching. */
+  .detail-2 .detail-banner { background: #faf8f2; }
+  .detail-2 .detail-banner img {
+    width: 85%;
+    transform: none;
+    object-position: left top;
+    -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  }
 
   .detail-3 .detail-banner .banner-title::before {
     z-index: 0;
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .88) 48%, rgba(255, 255, 255, .12) 100%);
+    left: -15%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .72) 30%, rgba(255, 255, 255, .88) 62%, rgba(255, 255, 255, .52) 100%);
   }
   .detail-3 .detail-banner .banner-title > * { position: relative; z-index: 1; }
 
-  .detail-page.detail-5 { min-height: 0; }
   .detail-page.detail-5 .detail-panel { min-height: 0; padding-bottom: 40px; }
   .detail-5 .detail-banner img {
     transform: translateX(1.5%) scaleX(-1) scale(1.08);
-    transform-origin: 45% 70%;
+    transform-origin: 50% 70%;
   }
 }
 
 @media (max-width: 700px) {
-  .sub-body .detail-1 .detail-banner img { transform: scaleX(-1) scale(1.08); transform-origin: 62% 60%; }
-  .sub-body .detail-2 .detail-banner img { object-position: left 25%; }
-  .sub-body .detail-4 .detail-banner img { object-position: 62% 46%; transform: scale(1.06); transform-origin: 70% 40%; }
-  .sub-body .detail-5 .detail-banner img { transform: translateX(1.5%) scaleX(-1) scale(1.08); transform-origin: 45% 70%; }
-  .sub-body .detail-6 .detail-banner img { object-position: center 45%; transform: scale(1.08); transform-origin: center 45%; }
-
-  .service-dialog .detail-1 .detail-banner img { transform: scaleX(-1) scale(1.08); transform-origin: 62% 60%; }
-  .service-dialog .detail-4 .detail-banner img { object-position: 62% 46%; transform: scale(1.06); transform-origin: 70% 40%; }
+  .sub-body .detail-1 .detail-banner img,
+  .service-dialog .detail-1 .detail-banner img { transform: scaleX(-1) scale(1.08); transform-origin: 50% 60%; }
+  /* 0% keeps the source's left edge visible; increasing it would crop the helper. */
+  .sub-body .detail-2 .detail-banner img,
+  .service-dialog .detail-2 .detail-banner img { object-position: 0% 25%; }
+  .sub-body .detail-4 .detail-banner img,
+  .service-dialog .detail-4 .detail-banner img { object-position: right 46%; transform: scale(1.06); transform-origin: 70% 40%; }
+  .sub-body .detail-5 .detail-banner img,
   .service-dialog .detail-5 .detail-banner img {
     transform: translateX(1.5%) scaleX(-1) scale(1.08);
-    transform-origin: 45% 70%;
+    transform-origin: 50% 70%;
+    object-position: right 36%;
   }
-  .service-dialog .detail-6 .detail-banner img { object-position: center 45%; transform: scale(1.08); transform-origin: center 45%; }
+  .sub-body .detail-6 .detail-banner img,
+  .service-dialog .detail-6 .detail-banner img { object-position: 80% 45%; transform: scale(1.08); transform-origin: center 45%; }
+}
+
+/* Final layout checks: keep desktop price text inside its cards. */
+@media (min-width: 1440px) {
+  .top-page:not(.children-page) .price { height: auto; padding-bottom: 140px; }
+  .top-page:not(.children-page) .flow-grid { grid-template-rows: auto auto; align-items: stretch; }
+  .top-page:not(.children-page) .flow-card { display: flex; flex-direction: column; height: auto; min-height: 648px; }
+  .top-page:not(.children-page) .flow-label { height: auto; min-height: 78px; }
+  .top-page:not(.children-page) .flow-label h4 { min-width: 0; white-space: normal; font-size: 22px; }
+  .top-page:not(.children-page) .flow-label img { flex-shrink: 0; width: 48px; }
+  .top-page:not(.children-page) .flow-card .fee { height: auto; min-height: 48px; margin-inline: 0; padding: 8px; gap: 6px; flex-wrap: wrap; }
+  .top-page:not(.children-page) .fee strong { font-size: 28px; }
+  .top-page:not(.children-page) .flow-note { position: static; margin-top: auto; font-size: 18px; }
+}
+
+@media (min-width: 1001px) and (max-width: 1439px) {
+  .top-page:not(.children-page) .flow-card .check-list { font-size: 19px; }
+  .top-page:not(.children-page) .flow-label h4 { text-wrap: balance; }
+}
+
+@media (max-width: 700px) {
+  /* Match the existing mobile dialog: retain the photo height, put copy below it. */
+  .sub-body .detail-banner { height: auto; }
+  .sub-body .detail-banner img { height: 190px; }
+  .sub-body .detail-banner .banner-title {
+    position: relative;
+    width: 100%;
+    padding: 16px 12px;
+    background: var(--mint);
+  }
+  .sub-body .detail-banner .banner-title::before { display: none; }
+  .top-page .header-phone { min-height: 44px; }
+  .top-page .consult-options a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 360px) {
+  /* The fixed contact area wraps to more lines on narrow phones. */
+  .top-page:not(.children-page) .footer { padding-bottom: calc(240px + env(safe-area-inset-bottom, 0px)); }
 }
