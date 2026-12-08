@@ -11,7 +11,7 @@
   --light-border: var(--accent);
 }
 
-.children-page .brand small { margin-top: 6px; font-size: 14px; color: var(--accent); }
+.children-page .brand small { margin-top: 4px; font-size: 12px; color: var(--accent); }
 .children-page .hero { height: auto; display: block; padding-bottom: 130px; background: linear-gradient(150deg, #fffaf2 30%, #fff0cf 100%); }
 .children-page .header-bar {
   position: relative; top: auto; left: auto; right: auto;
@@ -61,12 +61,12 @@
 .children-page .service-card p { font-size: 17px; letter-spacing: .025em; line-height: 1.7; }
 
 .children-page .about { padding: 0 0 220px; }
-.children-page .about-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 48px; margin-top: 64px; align-items: start; }
-.children-page .profile-photo { height: auto; aspect-ratio: 409 / 558; }
-.children-page .profile-photo img { width: 201.71%; top: -26.52%; left: -43.28%; }
+.children-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; margin-top: 64px; align-items: start; }
+.children-page .profile-photo { width: 100%; height: auto; aspect-ratio: 1076 / 958; }
+.children-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .children-page .about-text { min-width: 0; letter-spacing: .02em; }
 .children-page .about-text h3 { margin: 0 0 30px; font-size: clamp(25px, 2.3vw, 33px); line-height: 1.65; letter-spacing: .02em; }
-.children-page .about-text > p { margin-bottom: 24px; font-size: 18px; line-height: 1.95; white-space: normal; letter-spacing: .025em; }
+.children-page .about-text > p { margin-bottom: 24px; font-size: 18px; line-height: 1.95; white-space: normal; letter-spacing: .025em; text-wrap: pretty; line-break: strict; }
 .children-page .about-text > p br { display: inline; }
 .children-page .profile-name { margin: 40px 0 24px; flex-wrap: wrap; gap: 16px 28px; }
 .children-page .qualifications { width: 100%; padding: 16px; gap: 12px; background: var(--mint); }
@@ -99,7 +99,6 @@
 .children-page .children-faq { list-style: none; padding: 0; width: calc(100% - 80px); max-width: 1234px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px auto 0; }
 .children-page .children-faq > li { display: flex; align-items: center; justify-content: center; min-height: 144px; padding: 24px; border: 1px solid var(--accent); border-radius: 21px; background: var(--mint); text-align: left; font-size: 19px; line-height: 1.8; }
 .children-page .footer { padding-inline: 24px; }
-.children-page .children-contact-phone { display: block; width: fit-content; margin: 24px auto 0; font-size: 24px; color: var(--accent); }
 .children-page .footer-nav { flex-wrap: wrap; gap: 14px; white-space: normal; }
 .children-page .floating-actions { background: rgba(255, 250, 242, .97); }
 .children-page .floating-actions .cta { font-size: clamp(17px, 1.8vw, 25px); }
@@ -110,8 +109,8 @@
   .children-page .hero-copy h1 { font-size: 27px; }
   .children-page .service-card, .children-page .service-card:nth-child(even) { padding: 24px; gap: 20px; }
   .children-page .service-card img, .children-page .service-card:nth-child(3) img { flex-basis: 56px; width: 56px; height: 64px; }
-  .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 40px; }
-  .children-page .profile-photo { width: min(100%, 360px); justify-self: center; }
+  .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 28px; }
+  .children-page .profile-photo { width: min(100%, 70vw, 280px); justify-self: center; }
   .children-page .flow-grid { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
   .children-page .flow-card { padding: 32px; }
   .children-page .flow-card .fee { max-width: 360px; margin-inline: auto; }
@@ -158,4 +157,31 @@
   .children-page .children-faq > li { min-height: 120px; font-size: 18px; padding: 20px 16px; }
   .children-page .faq { padding-bottom: 70px; }
   .children-page .footer { padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (min-width: 701px) {
+  .children-page .hero-copy h1 { font-size: clamp(24px, 2.25vw, 32px); }
+  .children-page .hero-message { font-size: clamp(18px, 1.5vw, 21px); }
+  .children-page .children-hero-intro { font-size: 16px; }
+  .children-page .section-heading > p { font-size: 20px; }
+  .children-page .section-heading h2 { font-size: clamp(23px, 2.3vw, 32px); }
+  .children-page .service-card h3 { font-size: clamp(19px, 1.55vw, 22px); }
+  .children-page .service-card p { font-size: 16px; }
+  .children-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; }
+  .children-page .profile-photo { aspect-ratio: 1076 / 958; }
+  .children-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .children-page .about-text h3 { font-size: clamp(23px, 2.1vw, 30px); }
+  .children-page .about-text > p { font-size: 17px; line-height: 1.85; }
+  .children-page .qualifications span { font-size: 14px; }
+  .children-page .flow-card h3 { font-size: 22px; }
+  .children-page .flow-label h4 { font-size: 22px; }
+  .children-page .flow-label h4 small { font-size: 15px; }
+  .children-page .children-flow-copy { font-size: 16px; line-height: 1.8; }
+  .children-page .children-visit { font-size: 17px; }
+  .children-page .children-faq > li { font-size: 18px; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 28px; }
+  .children-page .profile-photo { width: min(100%, 280px); justify-self: center; }
 }
