@@ -29,7 +29,7 @@
           <h1><span>わかってもらえた。うれしい！</span><span>ひとりでできた。やった！</span><span>もっとお話ししたい！</span></h1>
           <p class="hero-message">お子さまの小さな「できた！」を、<br>ご家族と一緒に、大切に育んでいきます。</p>
           <div class="children-hero-intro">
-            <p>ことばの発達、発音、コミュニケーション、食べること。<br>お子さまの成長について、気になっていることや、こんな風になったらうれしいというご希望をお聴かせください。</p>
+            <p>ことばの発達、発音、コミュニケーション、食べること。<br>お子さまの成長について、気になっていることや、<br class="desktop-break">こんな風になったらうれしいという<br class="desktop-break">ご希望をお聴かせください。</p>
             <p>言語聴覚士が、お子さま一人ひとりに合った関わり方を一緒に考えます。</p>
           </div>
           <div class="hero-consult consult-block">
@@ -38,10 +38,11 @@
             <p class="hero-note consult-note">気になることが、まだはっきりしていなくても大丈夫です。</p>
           </div>
         </div>
-        <!-- Replace this figure with the prepared child/family photograph when available. -->
-        <figure class="children-photo-placeholder" aria-label="お子さまとご家族の写真を掲載予定">
-          <div class="placeholder-shapes" aria-hidden="true"><i></i><i></i><i></i></div>
-          <figcaption><span>お子さまとご家族の写真</span><small>写真掲載予定</small></figcaption>
+        <figure class="children-hero-photo">
+          <picture>
+            <source media="(min-width: 1001px)" srcset="assets/kids-hero-newspaper.webp-5.png">
+            <img src="assets/kids-hero-newspaper.webp.png" alt="リビングで新聞遊びを楽しむ子どもたちと支援者">
+          </picture>
         </figure>
       </div>
       <div class="hero-wave" aria-hidden="true"></div>
@@ -99,7 +100,7 @@
           <article class="flow-card">
             <h3><span class="children-step" aria-hidden="true">2</span>ご希望の方のみ</h3>
             <div class="flow-label"><img src="assets/icon-home.png" alt=""><h4>初回相談・評価<br><small>訪問・対面　約60分</small></h4></div>
-            <p class="fee children-fee-undecided">料金未定</p>
+            <p class="fee"><small>60分</small><strong>18,000<small>円</small></strong></p>
             <div class="children-flow-copy">
               <p class="step-lead">お子さまのご様子を確認し、これからを一緒に考えます</p>
               <p>初回は原則として保護者からお話を伺い、お子さまのご様子を確認します。保護者のみのご相談も、ご希望に応じて検討します。</p>
@@ -114,7 +115,10 @@
           <article class="flow-card">
             <h3><span class="children-step" aria-hidden="true">3</span>ご希望の方のみ</h3>
             <div class="flow-label"><img src="assets/icon-calendar.png" alt=""><h4>継続サポート</h4></div>
-            <p class="fee children-fee-undecided">料金未定</p>
+            <div class="children-fee-options" aria-label="継続サポート料金">
+              <p class="fee"><small>60分</small><strong>15,000<small>円</small></strong></p>
+              <p class="fee"><small>30分</small><strong>10,000<small>円</small></strong></p>
+            </div>
             <div class="children-flow-copy">
               <p class="step-lead">お子さまの成長と、ご家族の暮らしに合わせて。</p>
               <p>ことばの発達、発音、コミュニケーション、食べることなど、お子さま一人ひとりに合わせたサポートを行います。</p>

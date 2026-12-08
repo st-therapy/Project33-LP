@@ -1646,8 +1646,8 @@ body.top-page {
   .top-page .service-card:nth-child(3) img { width: 72px; height: 80px; flex-basis: 72px; }
   .top-page .service-ivy { width: 220px; bottom: 0; }
 
-  .top-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; }
-  .top-page .profile-photo { width: 100%; height: auto; align-self: start; aspect-ratio: 1076 / 958; }
+  .top-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); gap: 40px; }
+  .top-page .profile-photo { width: 100%; height: auto; align-self: start; aspect-ratio: 4 / 5; }
   .top-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .top-page .about-text { min-width: 0; letter-spacing: .05em; }
   .top-page .about-text h3 { font-size: clamp(28px, 2.78vw, 40px); }
@@ -1854,8 +1854,8 @@ body.top-page {
   .top-page .section-heading h2 { font-size: clamp(24px, 2.3vw, 32px); }
   .top-page .service-card h3 { font-size: clamp(19px, 1.55vw, 22px); }
   .top-page .service-card p { font-size: 16px; }
-  .top-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; }
-  .top-page .profile-photo { aspect-ratio: 1076 / 958; }
+  .top-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); gap: 48px; }
+  .top-page .profile-photo { aspect-ratio: 4 / 5; }
   .top-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .top-page .about-text h3 { font-size: clamp(25px, 2.5vw, 36px); }
   .top-page .about-text > p { font-size: 19px; line-height: 1.8; }
@@ -1913,7 +1913,7 @@ body.top-page {
 
 @media (max-width: 700px) {
   .top-page .about-layout { gap: 24px; }
-  .top-page .profile-photo { width: min(100%, 70vw, 280px); }
+  .top-page .profile-photo { width: min(100%, 228px); aspect-ratio: 4 / 5; }
   .top-page .about-text > p { text-wrap: pretty; line-break: strict; }
 
   .subpage { padding: 14px 8px 0; }
@@ -2013,6 +2013,58 @@ body.top-page {
   }
   .sub-body .detail-6 .detail-banner img,
   .service-dialog .detail-6 .detail-banner img { object-position: 80% 45%; transform: scale(1.08); transform-origin: center 45%; }
+}
+
+/* Adult service photos: reveal the full room scene on desktop. */
+@media (min-width: 701px) {
+  .sub-body .detail-2 .detail-banner,
+  .sub-body .detail-3 .detail-banner,
+  .sub-body .detail-4 .detail-banner,
+  .sub-body .detail-5 .detail-banner,
+  .sub-body .detail-6 .detail-banner,
+  .service-dialog .detail-2 .detail-banner,
+  .service-dialog .detail-3 .detail-banner,
+  .service-dialog .detail-4 .detail-banner,
+  .service-dialog .detail-5 .detail-banner,
+  .service-dialog .detail-6 .detail-banner {
+    height: clamp(220px, 30vw, 360px);
+    background: #faf8f2;
+  }
+
+  .sub-body .detail-2 .detail-banner img,
+  .sub-body .detail-3 .detail-banner img,
+  .sub-body .detail-5 .detail-banner img,
+  .service-dialog .detail-2 .detail-banner img,
+  .service-dialog .detail-3 .detail-banner img,
+  .service-dialog .detail-5 .detail-banner img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .sub-body .detail-4 .detail-banner img,
+  .sub-body .detail-6 .detail-banner img,
+  .service-dialog .detail-4 .detail-banner img,
+  .service-dialog .detail-6 .detail-banner img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 60%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    transform: none;
+  }
+
+  .sub-body .detail-5 .detail-banner img,
+  .service-dialog .detail-5 .detail-banner img {
+    transform: scaleX(-1);
+  }
 }
 
 /* Final layout checks: keep desktop price text inside its cards. */

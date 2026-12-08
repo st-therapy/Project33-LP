@@ -48,16 +48,9 @@
 .children-page .cta > span { display: inline-block; }
 .children-page .hero-wave { top: auto; bottom: -60px; height: 190px; background-image: url('../assets/children-hero-wave.svg'); }
 
-/* Explicit placeholder, ready for an img element without changing the layout. */
-.children-page .children-photo-placeholder { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; margin: 0; overflow: hidden; border-radius: 48% 48% 38% 42%; background: linear-gradient(145deg, #ffe3a3, #ffedc8 55%, #f8cfa8); border: 1px solid #e8bc78; }
-.children-page .children-photo-placeholder > img { width: 100%; height: 100%; object-fit: cover; }
-.children-page .placeholder-shapes { position: absolute; inset: 0; opacity: .65; }
-.children-page .placeholder-shapes i { position: absolute; display: block; border-radius: 50%; background: #fffaf2; }
-.children-page .placeholder-shapes i:nth-child(1) { width: 52%; aspect-ratio: 1; left: -12%; top: 14%; }
-.children-page .placeholder-shapes i:nth-child(2) { width: 34%; aspect-ratio: 1; right: -4%; bottom: 12%; background: #f1b76d; }
-.children-page .placeholder-shapes i:nth-child(3) { width: 19%; aspect-ratio: 1; right: 20%; top: 12%; background: #f6c75c; }
-.children-page .children-photo-placeholder figcaption { position: relative; padding: 20px; text-align: center; color: #754a2c; font-size: 18px; }
-.children-page .children-photo-placeholder small { display: block; margin-top: 10px; font-size: 14px; }
+/* Keep the full family scene visible at its source ratio. */
+.children-page .children-hero-photo { width: 100%; aspect-ratio: 1672 / 942; margin: 0; overflow: hidden; border-radius: 28px; }
+.children-page .children-hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transform: scale(1.38); }
 
 .children-page .services, .children-page .about, .children-page .price, .children-page .faq { height: auto; }
 .children-page .section-heading { padding-inline: 20px; }
@@ -95,6 +88,8 @@
 .children-page .flow-label h4 small { font-size: 16px; font-weight: 500; }
 .children-page .flow-label img, .children-page .flow-card:nth-of-type(2) .flow-label img { width: 48px; height: 54px; object-fit: contain; }
 .children-page .flow-card .fee { width: 100%; height: auto; min-height: 50px; max-width: none; margin: 0 0 24px; padding: 8px 12px; gap: 12px; flex-wrap: wrap; }
+.children-page .children-fee-options { display: grid; gap: 8px; width: 100%; margin: 0 0 24px; }
+.children-page .children-fee-options .fee { margin: 0; }
 .children-page .fee strong { font-size: 30px; }
 .children-page .children-flow-copy { font-size: 17px; line-height: 1.9; letter-spacing: .01em; }
 .children-page .children-flow-copy p + p, .children-page .children-flow-copy ul + p { margin-top: 18px; }
@@ -117,6 +112,10 @@
 .children-page .floating-actions { background: rgba(255, 250, 242, .97); }
 .children-page .floating-actions .cta { font-size: clamp(17px, 1.8vw, 25px); }
 .children-page .floating-actions p { font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 1000px) {
+  .children-page .desktop-break { display: none; }
+}
 
 @media (max-width: 1100px) {
   .children-page .children-hero-layout { gap: 32px; width: calc(100% - 64px); }
@@ -144,7 +143,8 @@
   .children-page .hero-lead { font-size: 16px; }
   .children-page .hero-message { font-size: 18px; }
   .children-page .children-hero-intro { font-size: 16px; }
-  .children-page .children-photo-placeholder { width: 100%; max-width: 445px; aspect-ratio: 5 / 4; justify-self: center; border-radius: 36px; }
+  .children-page .children-hero-photo { grid-row: 1; width: 100%; aspect-ratio: 1672 / 942; border-radius: 20px; }
+  .children-page .hero-copy { grid-row: 2; }
   .children-page .hero-wave { height: 150px; bottom: -50px; }
   .children-page .section-heading > p { font-size: 19px; }
   .children-page .services { padding-bottom: 80px; }
@@ -177,6 +177,7 @@
 }
 
 @media (min-width: 701px) {
+  .children-page .children-hero-photo { border-radius: 58% 42% 47% 53% / 43% 56% 44% 57%; }
   .children-page .hero-copy h1 { font-size: clamp(24px, 2.25vw, 32px); }
   .children-page .hero-message { font-size: clamp(18px, 1.5vw, 21px); }
   .children-page .children-hero-intro { font-size: 16px; }
@@ -201,4 +202,77 @@
 @media (min-width: 701px) and (max-width: 1100px) {
   .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 28px; }
   .children-page .profile-photo { width: min(100%, 280px); justify-self: center; }
+}
+
+/* Desktop child hero: use the provided panoramic image as a full-bleed backdrop. */
+@media (min-width: 1001px) {
+  .children-page .hero {
+    height: clamp(980px, 68vw, 1100px);
+    padding-bottom: 0;
+    background: #fffaf2;
+  }
+  .children-page .header-bar {
+    position: absolute;
+    z-index: 4;
+    top: 26px;
+    left: 50%;
+    right: auto;
+    width: calc(100% - 80px);
+    max-width: 1280px;
+    margin: 0;
+    padding: 0;
+    transform: translateX(-50%);
+  }
+  .children-page .children-hero-layout {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .children-page .children-hero-photo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 0;
+    width: 100%;
+    height: calc(100% - 95px);
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .children-page .children-hero-photo picture { display: block; width: 100%; height: 100%; }
+  .children-page .children-hero-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% center;
+    transform: none;
+  }
+  .children-page .children-hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to bottom, rgba(255, 250, 242, .8), rgba(255, 250, 242, 0) 190px),
+      linear-gradient(90deg, rgba(255, 250, 242, .96) 0%, rgba(255, 250, 242, .88) 25%, rgba(255, 250, 242, .62) 35%, rgba(255, 250, 242, .08) 46%, transparent 54%);
+    pointer-events: none;
+  }
+  .children-page .hero-copy {
+    position: absolute;
+    z-index: 2;
+    top: clamp(170px, 13.2vw, 190px);
+    left: clamp(48px, 5vw, 72px);
+    width: min(44vw, 700px);
+    max-width: 700px;
+    margin: 0;
+  }
+  .children-page .children-hero-intro { max-width: 700px; }
+  .children-page .hero-consult { max-width: 700px; }
+  .children-page .hero-consult .hero-cta { width: min(31vw, 410px); }
+  .children-page .desktop-break { display: initial; }
 }
