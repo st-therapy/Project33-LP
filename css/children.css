@@ -44,6 +44,10 @@
 .children-page .children-hero-intro { margin-top: 24px; font-size: 17px; line-height: 1.9; }
 .children-page .children-hero-intro p + p { margin-top: 16px; }
 .children-page .hero-consult { width: 100%; max-width: 560px; margin-top: 28px; }
+.children-page .hero-consult { text-align: center; }
+.children-page .hero-consult .hero-cta { margin-inline: auto; }
+.children-page .hero-consult .consult-options,
+.children-page .hero-consult .consult-note { text-align: center; margin-inline: 0; }
 .children-page .cta { flex-wrap: wrap; height: auto; min-height: 60px; padding: 14px 18px; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: .01em; }
 .children-page .cta > span { display: inline-block; }
 .children-page .hero-wave { top: auto; bottom: -60px; height: 190px; background-image: url('../assets/children-hero-wave.svg'); }
@@ -66,7 +70,7 @@
 .children-page .service-card p { font-size: 17px; letter-spacing: .025em; line-height: 1.7; }
 
 .children-page .about { padding: 0 0 220px; }
-.children-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; margin-top: 64px; align-items: start; }
+.children-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); gap: 48px; margin-top: 64px; align-items: start; }
 .children-page .profile-photo { width: 100%; height: auto; aspect-ratio: 1076 / 958; }
 .children-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .children-page .about-text { min-width: 0; letter-spacing: .02em; }
@@ -83,6 +87,8 @@
 .children-page .flow-card { display: flex; flex-direction: column; height: auto; min-width: 0; padding: 28px 24px; }
 .children-page .flow-card h3 { font-size: 23px; gap: 12px; margin-bottom: 26px; white-space: normal; }
 .children-page .children-step { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--mint); color: var(--accent); font: 600 18px/1 var(--sans); }
+.children-page .step-flower { flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
+.children-page .flow-card h3 .step-flower { filter: none; }
 .children-page .flow-label { height: auto; min-height: 86px; margin-bottom: 20px; gap: 12px; }
 .children-page .flow-label h4 { font-size: 24px; line-height: 1.5; white-space: normal; }
 .children-page .flow-label h4 small { font-size: 16px; font-weight: 500; }
@@ -97,8 +103,7 @@
 .children-page .children-questions { margin: 18px 0 0; padding-left: 1.3em; }
 .children-page .children-questions li + li { margin-top: 6px; }
 .children-page .children-caution { font-size: 15px; line-height: 1.8; }
-.children-page .children-visit { position: relative; z-index: 1; width: calc(100% - 80px); max-width: 960px; margin: 36px auto 0; padding: 24px; background: var(--mint); font-size: 18px; line-height: 1.9; letter-spacing: .01em; }
-.children-page .children-visit h3 { font-size: 21px; margin-bottom: 12px; }
+.children-page .children-visit { position: relative; z-index: 1; width: calc(100% - 80px); max-width: 960px; margin: 36px auto 0; padding: 18px 24px; background: var(--mint); font-size: 18px; line-height: 1.9; letter-spacing: .01em; }
 .children-page .price-contact { width: calc(100% - 80px); max-width: 772px; margin-top: 36px; }
 .children-page .price-contact .cta { font-size: clamp(18px, 2vw, 26px); padding: 18px; }
 
@@ -106,7 +111,7 @@
 .children-page .faq .section-heading > p { font-size: 18px; }
 .children-page .faq .section-heading h2 { font-size: 30px; }
 .children-page .children-faq { list-style: none; padding: 0; width: calc(100% - 48px); max-width: 1000px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 32px auto 0; }
-.children-page .children-faq > li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 20px; border: 1px solid var(--accent); border-radius: 18px; background: var(--mint); text-align: left; font-size: 18px; line-height: 1.8; overflow-wrap: anywhere; }
+.children-page .children-faq > li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 20px; border: 1px solid var(--accent); border-radius: 18px; background: var(--mint); text-align: center; font-size: 18px; line-height: 1.8; overflow-wrap: anywhere; }
 .children-page .footer { padding-inline: 24px; }
 .children-page .footer-nav { flex-wrap: wrap; gap: 14px; white-space: normal; }
 .children-page .floating-actions { background: rgba(255, 250, 242, .97); }
@@ -144,6 +149,7 @@
   .children-page .hero-message { font-size: 18px; }
   .children-page .children-hero-intro { font-size: 16px; }
   .children-page .children-hero-photo { grid-row: 1; width: 100%; aspect-ratio: 1672 / 942; border-radius: 20px; }
+  .children-page .children-hero-photo img { transform: scale(1.794); transform-origin: 77% center; }
   .children-page .hero-copy { grid-row: 2; }
   .children-page .hero-wave { height: 150px; bottom: -50px; }
   .children-page .section-heading > p { font-size: 19px; }
@@ -166,8 +172,7 @@
   .children-page .flow-label h4 { font-size: 23px; }
   .children-page .children-flow-copy { font-size: 16px; }
   .children-page .children-visit, .children-page .price-contact { width: calc(100% - 40px); }
-  .children-page .children-visit { padding: 20px 16px; font-size: 16px; }
-  .children-page .children-visit h3 { font-size: 20px; }
+  .children-page .children-visit { padding: 16px; font-size: 16px; }
   .children-page .children-faq { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
   .children-page .children-faq > li { min-height: 96px; font-size: 17px; padding: 16px; }
   .children-page .faq { padding-bottom: 48px; }
@@ -185,7 +190,7 @@
   .children-page .section-heading h2 { font-size: clamp(23px, 2.3vw, 32px); }
   .children-page .service-card h3 { font-size: clamp(19px, 1.55vw, 22px); }
   .children-page .service-card p { font-size: 16px; }
-  .children-page .about-layout { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; }
+  .children-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); gap: 48px; }
   .children-page .profile-photo { aspect-ratio: 1076 / 958; }
   .children-page .profile-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .children-page .about-text h3 { font-size: clamp(23px, 2.1vw, 30px); }
@@ -214,6 +219,7 @@
   .children-page .header-bar {
     position: absolute;
     z-index: 4;
+    isolation: isolate;
     top: 26px;
     left: 50%;
     right: auto;
@@ -223,6 +229,14 @@
     padding: 0;
     transform: translateX(-50%);
   }
+  .children-page .header-bar::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -26px -48px -70px;
+    background: linear-gradient(to bottom, rgba(255, 250, 242, .88) 0, rgba(255, 250, 242, .58) 72px, rgba(255, 250, 242, .22) 132px, transparent 190px);
+    pointer-events: none;
+  }
   .children-page .children-hero-layout {
     position: static;
     display: block;
@@ -230,12 +244,13 @@
     max-width: none;
     margin: 0;
   }
+  .children-page .hero-wave { bottom: -20px; }
   .children-page .children-hero-photo {
     position: absolute;
     inset: 0 0 auto;
     z-index: 0;
     width: 100%;
-    height: calc(100% - 95px);
+    height: calc(100% - 92px);
     aspect-ratio: auto;
     margin: 0;
     overflow: hidden;
@@ -257,9 +272,9 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background:
-      linear-gradient(to bottom, rgba(255, 250, 242, .8), rgba(255, 250, 242, 0) 190px),
-      linear-gradient(90deg, rgba(255, 250, 242, .96) 0%, rgba(255, 250, 242, .88) 25%, rgba(255, 250, 242, .62) 35%, rgba(255, 250, 242, .08) 46%, transparent 54%);
+    background: linear-gradient(90deg, rgba(255, 250, 242, .96) 0%, rgba(255, 250, 242, .91) 27%, rgba(255, 250, 242, .78) 36%, rgba(255, 250, 242, .62) 45%, rgba(255, 250, 242, .34) 56%, rgba(255, 250, 242, .12) 65%, transparent 75%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, .94) 88%, rgba(0, 0, 0, .72) 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, .94) 88%, rgba(0, 0, 0, .72) 94%, transparent 100%);
     pointer-events: none;
   }
   .children-page .hero-copy {
@@ -275,4 +290,30 @@
   .children-page .hero-consult { max-width: 700px; }
   .children-page .hero-consult .hero-cta { width: min(31vw, 410px); }
   .children-page .desktop-break { display: initial; }
+}
+
+/* Match the adult ABOUT portrait frame at each shared desktop breakpoint. */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .children-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); gap: 48px; }
+  .children-page .profile-photo { aspect-ratio: 4 / 5; }
+}
+
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .children-page .about-layout { grid-template-columns: minmax(0, 228px) minmax(0, 1fr); max-width: 1234px; gap: 48px; }
+  .children-page .profile-photo { width: 100%; aspect-ratio: 4 / 5; justify-self: auto; }
+}
+
+@media (max-width: 1000px) {
+  .children-page .about-layout { grid-template-columns: minmax(0, 1fr); max-width: 700px; gap: 28px; }
+  .children-page .profile-photo { width: min(100%, 280px); aspect-ratio: 4 / 5; justify-self: center; }
+}
+
+@media (max-width: 700px) {
+  .children-page .about-layout { width: calc(100% - 40px); margin-top: 40px; }
+  .children-page .profile-photo { width: min(100%, 228px); }
+}
+
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .children-page .flow-card h3 { gap: 8px; }
+  .children-page .step-flower { flex-basis: 22px; width: 22px; height: 22px; }
 }

@@ -363,6 +363,8 @@ img {
   max-width: 100%;
   object-fit: cover;
   object-position: center;
+  transform: scale(1.052);
+  transform-origin: 82% 100%;
 }
 
 .about-text {
@@ -494,6 +496,20 @@ img {
   object-fit: contain;
   /* Use the same leaf tint for all three consultation steps. */
   filter: saturate(2.9) hue-rotate(52deg) brightness(.72);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--accent);
+  font: 600 18px/1 var(--sans);
+  letter-spacing: 0;
 }
 
 .flow-label {
@@ -717,12 +733,21 @@ img {
 }
 
 .children-contact-phone {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   width: fit-content;
   margin: 20px auto 0;
   color: var(--accent);
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 600;
+}
+
+.footer-phone-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .footer-nav {
@@ -1787,6 +1812,8 @@ body.top-page {
   .top-page .faq-grid > a,
   .top-page .faq-grid > .faq-card-wide { grid-column: auto; min-height: 112px; font-size: 18px; padding: 20px 16px; }
   .top-page .footer { padding-inline: 20px; padding-bottom: 180px; }
+  .top-page .footer-phone-icon { width: 22px; height: 22px; }
+  .top-page .children-contact-phone { gap: 6px; }
   .top-page .footer-nav { gap: 12px; margin-top: 32px; white-space: normal; }
   .top-page .footer-nav > * { font-size: 14px; padding: 8px; }
 }
@@ -2103,4 +2130,72 @@ body.top-page {
 @media (max-width: 360px) {
   /* The fixed contact area wraps to more lines on narrow phones. */
   .top-page:not(.children-page) .footer { padding-bottom: calc(240px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Site menu: it takes over after the homepage header scrolls away. */
+.site-menu-toggle {
+  position: fixed;
+  z-index: 30;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(68, 101, 52, .45);
+  border-radius: 14px;
+  background: rgba(250, 254, 249, .94);
+  color: var(--accent);
+  box-shadow: 0 3px 14px rgba(20, 39, 28, .14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-menu-toggle.is-visible { display: flex; }
+.site-menu-toggle span { width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .18s ease, opacity .18s ease; }
+.site-menu-toggle.is-open span:first-child { transform: translateY(7px) rotate(45deg); }
+.site-menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.site-menu-toggle.is-open span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.site-menu-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.site-menu[hidden] { display: none; }
+.site-menu {
+  position: fixed;
+  z-index: 29;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 210px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border: 1px solid var(--light-border);
+  border-radius: 18px;
+  background: rgba(250, 254, 249, .98);
+  box-shadow: 0 10px 32px rgba(20, 39, 28, .2);
+}
+
+.site-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.site-menu a:hover,
+.site-menu a:focus-visible { background: var(--mint); }
+.site-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.site-menu .site-menu-switch { margin-top: 6px; border-top: 1px solid var(--light-border); border-radius: 0 0 11px 11px; color: var(--accent); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-toggle span { transition: none; }
 }
