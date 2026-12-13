@@ -1,18 +1,22 @@
-// ファーストビューの相談ボタンと、画面下部の追従ボタンを取得します。
+// FIRST VIEWから独立した成人版の固定相談導線です。
 const heroConsultButton = document.querySelector('.hero-cta');
 const floatingActions = document.querySelector('.floating-actions');
+const isAdultHomepage = document.body.matches('.top-page:not(.children-page)');
 
 function updateFloatingActions() {
-  if (heroConsultButton && floatingActions) {
-    // 元の相談ボタン全体が画面の上へ出たら、追従ボタンを表示します。
+  if (!floatingActions) return;
+  const isDetailOpen = document.documentElement.classList.contains('service-modal-open');
+  if (isAdultHomepage) {
+    floatingActions.hidden = isDetailOpen;
+    return;
+  }
+  if (heroConsultButton) {
     const hasScrolledPastButton = heroConsultButton.getBoundingClientRect().bottom <= 0;
-    const isDetailOpen = document.documentElement.classList.contains('service-modal-open');
     floatingActions.hidden = !hasScrolledPastButton || isDetailOpen;
   }
 }
 
-if (heroConsultButton && floatingActions) {
-  // スクロール中の更新を、画面の描画に合わせてまとめます。
+if (floatingActions) {
   let updateScheduled = false;
   function scheduleUpdate() {
     if (updateScheduled) return;
@@ -25,12 +29,20 @@ if (heroConsultButton && floatingActions) {
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
-  // 詳細ページから「戻る」で帰った場合も、現在の位置に合わせます。
   window.addEventListener('pageshow', scheduleUpdate);
   document.fonts.ready.then(scheduleUpdate);
   updateFloatingActions();
 }
-
+if (isAdultHomepage) {
+  const fixedLine = floatingActions?.querySelector('.floating-line');
+  if (fixedLine) {
+    window.setTimeout(() => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        fixedLine.classList.add('has-initial-glow');
+      }
+    }, 4000);
+  }
+}
 // カードの data-service-dialog と、詳細枠の id を同じ名前で結び付けます。
 const serviceCards = document.querySelectorAll('[data-service-dialog]');
 const serviceDialogs = document.querySelectorAll('.service-dialog');
