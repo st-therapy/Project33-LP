@@ -36,11 +36,23 @@ if (floatingActions) {
 if (isAdultHomepage) {
   const fixedLine = floatingActions?.querySelector('.floating-line');
   if (fixedLine) {
-    window.setTimeout(() => {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        fixedLine.classList.add('has-initial-glow');
-      }
-    }, 4000);
+    const motionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (motionAllowed) {
+      fixedLine.addEventListener('pointerenter', () => {
+        fixedLine.classList.remove('has-initial-glow');
+      });
+
+      // One initial glow, then two more at ten-second intervals. Menu and modal
+      // open/close events do not restart this page-load schedule.
+      [10000, 20000, 30000].forEach((delay) => {
+        window.setTimeout(() => {
+          if (fixedLine.matches(':hover')) return;
+          fixedLine.classList.remove('has-initial-glow');
+          void fixedLine.offsetWidth;
+          fixedLine.classList.add('has-initial-glow');
+        }, delay);
+      });
+    }
   }
 }
 // カードの data-service-dialog と、詳細枠の id を同じ名前で結び付けます。
@@ -76,7 +88,9 @@ serviceDialogs.forEach((dialog) => {
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('service-modal-open');
     window.scrollTo({ ...savedScrollPosition, behavior: 'instant' });
-    openedFromCard?.focus({ preventScroll: true });
+    const shouldRestoreFocus = dialog.dataset.skipReturnFocus !== 'true';
+    delete dialog.dataset.skipReturnFocus;
+    if (shouldRestoreFocus) openedFromCard?.focus({ preventScroll: true });
     openedFromCard = null;
     updateFloatingActions();
   });

@@ -90,6 +90,11 @@
     }
 
     function openAdultMenu() {
+      // A service dialog and the navigation modal must never be open together.
+      document.querySelectorAll('.service-dialog[open]').forEach((dialog) => {
+        dialog.dataset.skipReturnFocus = 'true';
+        dialog.close();
+      });
       savedScrollY = window.scrollY;
       oldBodyPosition = body.style.position;
       oldBodyTop = body.style.top;

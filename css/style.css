@@ -103,7 +103,7 @@ img {
   position: absolute;
   inset: 0 0 auto;
   height: 865px;
-  background: url('../assets/hero.png') center -63px / 1440px auto no-repeat;
+  background: url('../assets/hero-q90.webp') center -63px / 1440px auto no-repeat;
 }
 
 /* Keep the white veil behind the header, fading out before the main copy. */
@@ -231,6 +231,15 @@ img {
   font-size: 20px;
   white-space: nowrap;
   margin: 17px 0 0 4px;
+}
+
+@media (min-width: 701px) {
+  .top-page:not(.children-page) .hero-lead,
+  .top-page:not(.children-page) .hero-message,
+  .top-page:not(.children-page) .consult-block .consult-intro {
+    margin-left: 15px;
+    text-align: left;
+  }
 }
 
 /* The SVG fades along the lower contour, including the raised parts of the wave. */
@@ -951,38 +960,38 @@ img {
   margin-bottom: 48px;
 }
 
-.detail-banner img {
+.detail-banner > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.detail-banner.mirror img {
+.detail-banner.mirror > img {
   transform: scaleX(-1);
 }
 
-.detail-1 .detail-banner img {
+.detail-1 .detail-banner > img {
   object-position: center 60%;
 }
 
-.detail-2 .detail-banner img {
+.detail-2 .detail-banner > img {
   object-position: center 25%;
 }
 
-.detail-3 .detail-banner img {
+.detail-3 .detail-banner > img {
   object-position: center 43%;
 }
 
-.detail-4 .detail-banner img {
+.detail-4 .detail-banner > img {
   object-position: center 46%;
 }
 
-.detail-5 .detail-banner img {
+.detail-5 .detail-banner > img {
   object-position: center 36%;
 }
 
-.detail-6 .detail-banner img {
+.detail-6 .detail-banner > img {
   object-position: center 45%;
 }
 
@@ -1321,12 +1330,12 @@ img {
   font-size: 16px;
 }
 
-.detail-1 .detail-banner img {
+.detail-1 .detail-banner > img {
   transform: scaleX(-1) scale(1.10);
   transform-origin: 62% 62%;
 }
 
-.detail-3 .detail-banner img {
+.detail-3 .detail-banner > img {
   transform: scale(1.25);
   transform-origin: 70% 38%;
 }
@@ -1335,12 +1344,12 @@ img {
   width: 56%;
 }
 
-.detail-5 .detail-banner img {
+.detail-5 .detail-banner > img {
   transform: scaleX(-1) scale(1.16);
   transform-origin: 45% 70%;
 }
 
-.detail-6 .detail-banner img {
+.detail-6 .detail-banner > img {
   transform: scale(1.45);
   transform-origin: 32% 83%;
 }
@@ -1410,8 +1419,8 @@ html.service-modal-open body {
 }
 
 .service-dialog {
-  width: min(1260px, calc(100vw - 40px));
-  height: min(1100px, 88dvh);
+  width: min(1320px, calc(100vw - 40px));
+  height: min(860px, calc(100dvh - 40px));
   max-width: none;
   max-height: calc(100dvh - 40px);
   margin: auto;
@@ -1473,7 +1482,7 @@ html.service-modal-open body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 24px 32px 40px;
+  padding: 22px 48px 28px;
 }
 
 .service-dialog-content:focus-visible {
@@ -1489,37 +1498,89 @@ html.service-modal-open body {
 }
 
 .service-dialog .detail-banner {
-  margin-bottom: 32px;
+  height: auto;
+  margin: 0 0 22px;
+  overflow: visible;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.service-dialog .detail-banner > img:not(.service-dialog-icon) {
+  display: none;
+}
+
+.service-dialog .detail-banner .banner-title {
+  position: static;
+  z-index: auto;
+  width: min(100%, 900px);
+  display: grid;
+  grid-template-columns: 48px minmax(0, auto);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+
+.service-dialog .banner-title::before {
+  display: none;
+}
+
+.service-dialog .service-dialog-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .service-dialog .banner-title h2 {
-  font: 700 clamp(24px, 2.5vw, 36px)/1.4 var(--serif);
+  grid-column: 2;
+  margin: 0;
+  font: 700 clamp(24px, 2.1vw, 32px)/1.35 var(--serif);
   letter-spacing: .02em;
 }
 
 .service-dialog .banner-title p {
-  font-size: clamp(18px, 1.8vw, 25px);
+  grid-column: 2;
+  margin: 2px 0 0;
+  font: 600 clamp(16px, 1.25vw, 20px)/1.45 var(--serif);
+  letter-spacing: .045em;
 }
 
 .service-dialog .detail-block h3 {
   border: 1px solid var(--accent);
   background: var(--mint);
   border-radius: 23px;
-  padding: 10px 24px;
-  font-size: clamp(18px, 1.8vw, 24px);
-  line-height: 1.5;
+  padding: 8px 20px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.4;
   font-weight: 500;
   letter-spacing: .06em;
 }
 
 .service-dialog .detail-block>p,
 .service-dialog .wish-list {
-  margin: 24px 24px 0;
-  font-size: clamp(18px, 1.8vw, 24px);
-  line-height: 1.8;
+  margin: 12px 24px 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.65;
   letter-spacing: .05em;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.service-dialog .detail-block {
+  margin-bottom: 18px;
+}
+
+.service-dialog .detail-block:last-of-type {
+  margin-bottom: 0;
 }
 
 /* 固定幅ページ向けの改行を外し、枠の幅に合わせて自然に折り返します。 */
@@ -1552,23 +1613,28 @@ html.service-modal-open body {
 
   .service-dialog .detail-banner {
     height: auto;
-    border-radius: 16px;
-  }
-
-  .service-dialog .detail-banner img {
-    height: 180px;
-    transform: none;
+    margin-bottom: 20px;
+    border-radius: 0;
   }
 
   .service-dialog .detail-banner .banner-title {
-    position: relative;
     width: 100%;
-    padding: 16px 12px;
-    background: var(--mint);
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 10px;
+    text-align: left;
   }
 
-  .service-dialog .banner-title::before {
-    display: none;
+  .service-dialog .service-dialog-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .service-dialog .banner-title h2 {
+    font-size: clamp(21px, 5.5vw, 26px);
+  }
+
+  .service-dialog .banner-title p {
+    font-size: 16px;
   }
 
   .service-dialog .detail-block h3 {
@@ -1577,7 +1643,12 @@ html.service-modal-open body {
 
   .service-dialog .detail-block>p,
   .service-dialog .wish-list {
-    margin: 18px 8px 0;
+    margin: 12px 8px 0;
+    font-size: 17px;
+  }
+
+  .service-dialog .detail-block {
+    margin-bottom: 18px;
   }
 }
 
@@ -1997,12 +2068,12 @@ body.top-page {
   .detail-page.detail-1 .detail-panel { min-height: 0; padding-bottom: 40px; }
   .detail-1 .detail-banner { border-radius: 35px; overflow: hidden; }
   /* Reflect around the centre so the photo still covers both rounded edges. */
-  .detail-1 .detail-banner img { transform-origin: 50% 62%; }
+  .detail-1 .detail-banner > img { transform-origin: 50% 62%; }
   .detail-1 .detail-banner .banner-title { left: auto; right: 0; width: 35%; }
 
   /* A wider frame than the source needs a title-side fade to pull back without stretching. */
   .detail-2 .detail-banner { background: #faf8f2; }
-  .detail-2 .detail-banner img {
+  .detail-2 .detail-banner > img {
     width: 85%;
     transform: none;
     object-position: left top;
@@ -2018,28 +2089,23 @@ body.top-page {
   .detail-3 .detail-banner .banner-title > * { position: relative; z-index: 1; }
 
   .detail-page.detail-5 .detail-panel { min-height: 0; padding-bottom: 40px; }
-  .detail-5 .detail-banner img {
+  .detail-5 .detail-banner > img {
     transform: translateX(1.5%) scaleX(-1) scale(1.08);
     transform-origin: 50% 70%;
   }
 }
 
 @media (max-width: 700px) {
-  .sub-body .detail-1 .detail-banner img,
-  .service-dialog .detail-1 .detail-banner img { transform: scaleX(-1) scale(1.08); transform-origin: 50% 60%; }
+  .sub-body .detail-1 .detail-banner > img { transform: scaleX(-1) scale(1.08); transform-origin: 50% 60%; }
   /* 0% keeps the source's left edge visible; increasing it would crop the helper. */
-  .sub-body .detail-2 .detail-banner img,
-  .service-dialog .detail-2 .detail-banner img { object-position: 0% 25%; }
-  .sub-body .detail-4 .detail-banner img,
-  .service-dialog .detail-4 .detail-banner img { object-position: right 46%; transform: scale(1.06); transform-origin: 70% 40%; }
-  .sub-body .detail-5 .detail-banner img,
-  .service-dialog .detail-5 .detail-banner img {
+  .sub-body .detail-2 .detail-banner > img { object-position: 0% 25%; }
+  .sub-body .detail-4 .detail-banner > img { object-position: right 46%; transform: scale(1.06); transform-origin: 70% 40%; }
+  .sub-body .detail-5 .detail-banner > img {
     transform: translateX(1.5%) scaleX(-1) scale(1.08);
     transform-origin: 50% 70%;
     object-position: right 36%;
   }
-  .sub-body .detail-6 .detail-banner img,
-  .service-dialog .detail-6 .detail-banner img { object-position: 80% 45%; transform: scale(1.08); transform-origin: center 45%; }
+  .sub-body .detail-6 .detail-banner > img { object-position: 80% 45%; transform: scale(1.08); transform-origin: center 45%; }
 }
 
 /* Adult service photos: reveal the full room scene on desktop. */
@@ -2048,22 +2114,14 @@ body.top-page {
   .sub-body .detail-3 .detail-banner,
   .sub-body .detail-4 .detail-banner,
   .sub-body .detail-5 .detail-banner,
-  .sub-body .detail-6 .detail-banner,
-  .service-dialog .detail-2 .detail-banner,
-  .service-dialog .detail-3 .detail-banner,
-  .service-dialog .detail-4 .detail-banner,
-  .service-dialog .detail-5 .detail-banner,
-  .service-dialog .detail-6 .detail-banner {
+  .sub-body .detail-6 .detail-banner {
     height: clamp(220px, 30vw, 360px);
     background: #faf8f2;
   }
 
-  .sub-body .detail-2 .detail-banner img,
-  .sub-body .detail-3 .detail-banner img,
-  .sub-body .detail-5 .detail-banner img,
-  .service-dialog .detail-2 .detail-banner img,
-  .service-dialog .detail-3 .detail-banner img,
-  .service-dialog .detail-5 .detail-banner img {
+  .sub-body .detail-2 .detail-banner > img,
+  .sub-body .detail-3 .detail-banner > img,
+  .sub-body .detail-5 .detail-banner > img {
     position: absolute;
     inset: 0 auto 0 0;
     width: 60%;
@@ -2075,10 +2133,8 @@ body.top-page {
     mask-image: none;
   }
 
-  .sub-body .detail-4 .detail-banner img,
-  .sub-body .detail-6 .detail-banner img,
-  .service-dialog .detail-4 .detail-banner img,
-  .service-dialog .detail-6 .detail-banner img {
+  .sub-body .detail-4 .detail-banner > img,
+  .sub-body .detail-6 .detail-banner > img {
     position: absolute;
     inset: 0 0 0 auto;
     width: 60%;
@@ -2088,8 +2144,7 @@ body.top-page {
     transform: none;
   }
 
-  .sub-body .detail-5 .detail-banner img,
-  .service-dialog .detail-5 .detail-banner img {
+  .sub-body .detail-5 .detail-banner > img {
     transform: scaleX(-1);
   }
 }
@@ -2115,7 +2170,7 @@ body.top-page {
 @media (max-width: 700px) {
   /* Match the existing mobile dialog: retain the photo height, put copy below it. */
   .sub-body .detail-banner { height: auto; }
-  .sub-body .detail-banner img { height: 190px; }
+  .sub-body .detail-banner > img { height: 190px; }
   .sub-body .detail-banner .banner-title {
     position: relative;
     width: 100%;
@@ -2758,9 +2813,12 @@ body.top-page {
 /* Adult homepage only: compact fixed contact bar and requested content refinements. */
 .top-page:not(.children-page) .hero-consult { margin-top: 18px; }
 .top-page:not(.children-page) .hero-consult .consult-intro { margin-bottom: 0; }
-.top-page:not(.children-page) .profile-photo img {
-  object-position: center;
-  transform-origin: 0% 100%;
+@media (min-width: 901px) {
+  .top-page:not(.children-page) .profile-photo img {
+    object-position: 55% center;
+    transform: scale(1.08);
+    transform-origin: 55% 100%;
+  }
 }
 .top-page:not(.children-page) .flow-card:nth-of-type(1) > .flow-step-icon,
 .top-page:not(.children-page) .flow-card:nth-of-type(2) > .flow-step-icon {
@@ -2827,7 +2885,7 @@ body.top-page {
 }
 .top-page:not(.children-page) .about-pc-break { display: none; }
 
-@media (min-width: 1001px) {
+@media (min-width: 1200px) {
   .top-page:not(.children-page) .about-pc-break { display: inline; }
 }
 @media (min-width: 701px) and (max-width: 1100px) {
@@ -3232,6 +3290,12 @@ body.top-page {
     grid-template-columns: minmax(250px, 280px) minmax(400px, 1fr) minmax(360px, 390px);
     gap: clamp(32px, 3vw, 48px);
   }
+  .top-page:not(.children-page) .adult-menu-header,
+  .top-page:not(.children-page) .adult-menu-contact {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
 }
 @media (min-width: 701px) and (max-width: 900px) {
   .top-page:not(.children-page) .service-grid { margin-top: 48px; }
@@ -3378,21 +3442,90 @@ body.top-page {
   pointer-events: none;
 }
 .top-page:not(.children-page) .floating-line.has-initial-glow::before {
-  animation: adult-line-glow 1.25s ease-out 1 both;
+  animation: adult-line-glow 1s ease-out 1 both;
 }
+.top-page:not(.children-page) .floating-line:hover.has-initial-glow::before { animation: none; opacity: 0; }
 .top-page:not(.children-page) .floating-line > svg,
 .top-page:not(.children-page) .floating-line > span { position: relative; z-index: 1; }
 .top-page:not(.children-page) .floating-line::after { z-index: 2; }
 @keyframes adult-line-glow {
   0% { left: -55%; opacity: 0; }
-  18% { opacity: .48; }
-  76% { opacity: .24; }
+  18% { opacity: .36; }
+  76% { opacity: .18; }
   100% { left: 115%; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .top-page:not(.children-page) .floating-line.has-initial-glow::before {
     animation: none;
     opacity: 0;
+  }
+}
+
+/* Adult desktop hamburger: keep the page visible beneath a centered modal. */
+@media (min-width: 901px) {
+  .top-page:not(.children-page) .adult-menu-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5vh 5vw;
+    background: rgba(20, 39, 28, .55);
+  }
+  .top-page:not(.children-page) .adult-menu-overlay[hidden] { display: none; }
+
+  .top-page:not(.children-page) .adult-menu-panel {
+    width: min(1200px, 90vw);
+    min-height: 0;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: clamp(18px, 2.2vw, 30px);
+    border: 1.5px solid var(--light-border);
+    border-radius: 24px;
+    background: #fbfaf5;
+    box-shadow: 0 16px 60px rgba(20, 39, 28, .25);
+  }
+
+  .top-page:not(.children-page) .adult-menu-header,
+  .top-page:not(.children-page) .adult-menu-contact {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .top-page:not(.children-page) .adult-menu-content {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    grid-template-columns: minmax(190px, .75fr) minmax(310px, 1.15fr) minmax(300px, 1.1fr);
+    gap: clamp(16px, 2.4vw, 30px);
+    padding: 24px 0;
+  }
+
+  .top-page:not(.children-page) .adult-menu-contact {
+    position: static;
+    flex: 0 0 auto;
+    padding: 14px 0 0;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1000px) {
+  .top-page:not(.children-page) .adult-menu-panel {
+    width: calc(100vw - 24px);
+    padding: 16px;
+  }
+
+  .top-page:not(.children-page) .adult-menu-content {
+    grid-template-columns: minmax(180px, .8fr) minmax(290px, 1.1fr) minmax(270px, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 701px) {
+  .top-page:not(.children-page) .hero-lead,
+  .top-page:not(.children-page) .hero-message,
+  .top-page:not(.children-page) .consult-block .consult-intro {
+    margin-left: 15px;
+    text-align: left;
   }
 }
 @media (prefers-reduced-motion: reduce) {
