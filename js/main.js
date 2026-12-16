@@ -60,6 +60,7 @@ const serviceCards = document.querySelectorAll('[data-service-dialog]');
 const serviceDialogs = document.querySelectorAll('.service-dialog');
 let openedFromCard = null;
 let savedScrollPosition = { left: 0, top: 0 };
+let pendingServiceDialog = null;
 
 serviceCards.forEach((card) => {
   const dialog = document.getElementById(card.dataset.serviceDialog);
@@ -80,12 +81,42 @@ serviceCards.forEach((card) => {
 });
 
 serviceDialogs.forEach((dialog) => {
-  dialog.querySelector('.service-dialog-close').addEventListener('click', () => {
+  const closeButton = dialog.querySelector('.service-dialog-close');
+  closeButton.setAttribute('aria-label', '閉じる');
+  closeButton.innerHTML = '<span aria-hidden="true">×</span>';
+  const current = Number(dialog.id.split('-').pop());
+  const article = dialog.querySelector('.detail-panel');
+  const nav = document.createElement('nav');
+  nav.className = 'service-dialog-pagination';
+  nav.setAttribute('aria-label', 'サービスの移動');
+  nav.innerHTML = `<button type="button" data-service-index="${current === 1 ? 6 : current - 1}" aria-label="前のサービス">← <span></span></button><button type="button" data-service-index="${current === 6 ? 1 : current + 1}" aria-label="次のサービス"><span></span> →</button>`;
+  nav.querySelectorAll('button').forEach((button) => {
+    const targetIndex = Number(button.dataset.serviceIndex);
+    const title = document.querySelector(`#service-detail-${targetIndex} .banner-title h2`);
+    button.querySelector('span').textContent = title?.textContent.replace(/\s+/g, ' ').trim() || '';
+    button.addEventListener('click', () => {
+      const targetDialog = document.getElementById(`service-detail-${targetIndex}`);
+      pendingServiceDialog = targetDialog;
+      dialog.close();
+    });
+  });
+  article.append(nav);
+  closeButton.addEventListener('click', () => {
     dialog.close();
   });
 
   // 「× 閉じる」と Esc キーの両方で、同じ後片付けを行います。
   dialog.addEventListener('close', () => {
+    if (pendingServiceDialog) {
+      const nextDialog = pendingServiceDialog;
+      pendingServiceDialog = null;
+      nextDialog.showModal();
+      document.documentElement.classList.add('service-modal-open');
+      nextDialog.querySelector('.service-dialog-content').scrollTop = 0;
+      nextDialog.querySelector('.service-dialog-close').focus({ preventScroll: true });
+      updateFloatingActions();
+      return;
+    }
     document.documentElement.classList.remove('service-modal-open');
     window.scrollTo({ ...savedScrollPosition, behavior: 'instant' });
     const shouldRestoreFocus = dialog.dataset.skipReturnFocus !== 'true';
@@ -93,5 +124,15 @@ serviceDialogs.forEach((dialog) => {
     if (shouldRestoreFocus) openedFromCard?.focus({ preventScroll: true });
     openedFromCard = null;
     updateFloatingActions();
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach((button) => {
+  button.addEventListener('click', () => {
+    const answer = document.getElementById(button.getAttribute('aria-controls'));
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    answer.hidden = expanded;
+    button.querySelector('.faq-disclosure').textContent = expanded ? '＋' : '－';
   });
 });

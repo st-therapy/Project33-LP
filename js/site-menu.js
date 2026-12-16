@@ -6,7 +6,8 @@
   const existingNav = document.querySelector('.header-nav');
   const visibilityTarget = existingNav || header;
 
-  if (isTopPage && !isChildrenPage) {
+  const isAdultPage = !isChildrenPage && (isTopPage || body.classList.contains('faq-body') || body.classList.contains('sub-body'));
+  if (isAdultPage) {
     const toggle = document.createElement('button');
     toggle.className = 'site-menu-toggle adult-menu-toggle';
     toggle.type = 'button';
@@ -31,44 +32,43 @@
         </div>
         <div class="adult-menu-content">
           <nav class="adult-menu-main" aria-label="メインメニュー項目">
-            <a href="#top"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>TOP<small>トップページ</small></span></a>
-            <a href="#wish"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>WISH<small>ご相談内容・ご希望</small></span></a>
-            <a href="#service"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>SERVICE<small>サービス</small></span></a>
-            <a href="#about"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>ABOUT<small>私について</small></span></a>
-            <a href="#price"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>FLOW<small>ご利用の流れ</small></span></a>
-            <a href="#faq"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>FAQ<small>よくあるご質問</small></span></a>
-            <a href="#contact"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>CONTACT<small>お問い合わせ</small></span></a>
+            <a href="index.html#top"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>TOP<small>トップページ</small></span></a>
+            <a href="index.html#wish"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>WISH<small>ご相談内容・ご希望</small></span></a>
+            <div class="adult-menu-branch"><a href="index.html#service"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>SERVICE<small>サービス</small></span></a><button class="adult-menu-branch-toggle" type="button" aria-label="サービス詳細を開く" aria-expanded="false">⌄</button>
+            <ol class="adult-menu-subitems" hidden>
+              <li><a href="detail-1.html" data-menu-service="1"><span>01</span>ことば・コミュニケーション</a></li><li><a href="detail-2.html" data-menu-service="2"><span>02</span>食べること・飲み込むこと</a></li><li><a href="detail-3.html" data-menu-service="3"><span>03</span>からだの動き・働き・痛み</a></li><li><a href="detail-4.html" data-menu-service="4"><span>04</span>脳の機能・復職・家事・趣味</a></li><li><a href="detail-5.html" data-menu-service="5"><span>05</span>退院後の日常</a></li><li><a href="detail-6.html" data-menu-service="6"><span>06</span>家族の介護・ケア</a></li>
+            </ol></div>
+            <a href="index.html#about"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>ABOUT<small>私について</small></span></a>
+            <a href="index.html#price"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>FLOW<small>ご利用の流れ</small></span></a>
+            <div class="adult-menu-branch"><a href="index.html#faq"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>FAQ<small>よくあるご質問</small></span></a><button class="adult-menu-branch-toggle" type="button" aria-label="よくある質問の詳細を開く" aria-expanded="false">⌄</button>
+            <ol class="adult-menu-subitems" hidden>
+              <li><a href="faq-1.html"><span>01</span>ご相談・お支払いについて</a></li><li><a href="faq-2.html"><span>02</span>ことば・コミュニケーションについて</a></li><li><a href="faq-3.html"><span>03</span>食べる・飲み込むことについて</a></li><li><a href="faq-4.html"><span>04</span>からだ・退院後の暮らしについて</a></li><li><a href="faq-5.html"><span>05</span>ご家族・介護について</a></li>
+            </ol></div>
+            <a href="index.html#contact"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>CONTACT<small>お問い合わせ</small></span></a>
             <a class="adult-menu-children" href="children.html"><span class="adult-menu-arrow" aria-hidden="true">›</span><span>こども版ホームページ</span></a>
           </nav>
-          <section class="adult-menu-group" aria-labelledby="adult-menu-service-title">
-            <h2 id="adult-menu-service-title">SERVICE <small>サービス</small></h2>
-            <ol>
-              <li><a href="detail-1.html"><span>01</span>ことば・コミュニケーション</a></li>
-              <li><a href="detail-2.html"><span>02</span>食べること・飲み込むこと</a></li>
-              <li><a href="detail-3.html"><span>03</span>からだの動き・働き・痛み</a></li>
-              <li><a href="detail-4.html"><span>04</span>脳の機能・復職・家事・趣味</a></li>
-              <li><a href="detail-5.html"><span>05</span>退院後の日常</a></li>
-              <li><a href="detail-6.html"><span>06</span>家族の介護・ケア</a></li>
-            </ol>
-          </section>
-          <section class="adult-menu-group" aria-labelledby="adult-menu-faq-title">
-            <h2 id="adult-menu-faq-title">FAQ <small>よくあるご質問</small></h2>
-            <ol>
-              <li><a href="faq-1.html"><span>01</span>ご相談・お支払いについて</a></li>
-              <li><a href="faq-2.html"><span>02</span>ことば・コミュニケーションについて</a></li>
-              <li><a href="faq-3.html"><span>03</span>食べる・飲み込むことについて</a></li>
-              <li><a href="faq-4.html"><span>04</span>からだ・退院後の暮らしについて</a></li>
-              <li><a href="faq-5.html"><span>05</span>ご家族・介護について</a></li>
-            </ol>
-          </section>
         </div>
         <div class="adult-menu-contact">
-          <a class="adult-menu-line" href="https://lin.ee/oxlg8wX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.4-9.5 7.6 0 3.75 3.38 6.88 7.95 7.5.31.04.72.18.83.44.1.24.06.61.03.85l-.13.8c-.04.24-.19.92.82.5 1.01-.41 5.48-3.23 7.47-5.53 1.36-1.5 2.03-3.02 2.03-4.56 0-4.2-4.25-7.6-9.5-7.6Z"/><path d="M8.3 7.3v5.2m0 0h2.1m-2.1-2.6h1.7m3.5 2.6V7.3l2.9 5.2V7.3"/></svg><span>まずは20分無料で相談する</span></a>
-          <a class="adult-menu-phone" href="tel:08060774094"><img src="assets/icon-phone.png" alt=""><span>電話で相談する</span></a>
+          <p class="adult-menu-contact-label">まずは20分無料で相談する</p>
+          <a class="adult-menu-line" href="https://lin.ee/oxlg8wX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.4-9.5 7.6 0 3.75 3.38 6.88 7.95 7.5.31.04.72.18.83.44.1.24.06.61.03.85l-.13.8c-.04.24-.19.92.82.5 1.01-.41 5.48-3.23 7.47-5.53 1.36-1.5 2.03-3.02 2.03-4.56 0-4.2-4.25-7.6-9.5-7.6Z"/><path d="M8.3 7.3v5.2m0 0h2.1m-2.1-2.6h1.7m3.5 2.6V7.3l2.9 5.2V7.3"/></svg><span>LINE</span></a>
+          <a class="adult-menu-phone" href="tel:08060774094"><img src="assets/icon-phone.png" alt=""><span>電話</span></a>
         </div>
       </div>`;
 
     const closeButton = menu.querySelector('.adult-menu-close');
+    menu.querySelectorAll('.adult-menu-branch-toggle').forEach((button) => button.addEventListener('click', () => {
+      const list = button.parentElement.querySelector('.adult-menu-subitems');
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.setAttribute('aria-label', `${button.parentElement.querySelector('a span:nth-child(2)').childNodes[0].textContent.trim()}詳細を${expanded ? '開く' : '閉じる'}`);
+      list.hidden = expanded;
+    }));
+    menu.querySelectorAll('[data-menu-service]').forEach((link) => link.addEventListener('click', (event) => {
+      if (!isTopPage) return;
+      const card = document.querySelector(`[data-service-dialog="service-detail-${link.dataset.menuService}"]`);
+      if (!card) return;
+      event.preventDefault(); closeAdultMenu({ restoreScroll: false }); card.click();
+    }));
     const focusableSelector = 'a[href], button:not([disabled])';
     let savedScrollY = 0;
     let oldBodyPosition = '';
