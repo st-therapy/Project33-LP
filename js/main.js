@@ -2,12 +2,34 @@
 const heroConsultButton = document.querySelector('.hero-cta');
 const floatingActions = document.querySelector('.floating-actions');
 const isAdultHomepage = document.body.matches('.top-page:not(.children-page)');
+const backToTop = isAdultHomepage ? document.querySelector('.back-to-top') : null;
+
+if (backToTop) {
+  backToTop.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('.header-bar .brand-link')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+  });
+}
 
 function updateFloatingActions() {
   if (!floatingActions) return;
   const isDetailOpen = document.documentElement.classList.contains('service-modal-open');
   if (isAdultHomepage) {
     floatingActions.hidden = isDetailOpen;
+    // Reserve only the CTA's actual height in the adult first view.
+    // Keep the last measured space while a modal temporarily hides the CTA.
+    const hero = document.querySelector('.hero');
+    if (hero && !floatingActions.hidden && floatingActions.offsetHeight > 0) {
+      hero.style.setProperty('--hero-cta-space', `${Math.ceil(floatingActions.offsetHeight) + 16}px`);
+    }
+    if (backToTop) {
+      backToTop.hidden = window.scrollY < 300 || isDetailOpen ||
+        document.documentElement.classList.contains('adult-menu-open');
+      if (floatingActions.offsetHeight > 0) {
+        backToTop.style.setProperty('--back-to-top-offset', `${Math.ceil(floatingActions.offsetHeight) + 12}px`);
+      }
+    }
     return;
   }
   if (heroConsultButton) {
@@ -31,6 +53,9 @@ if (floatingActions) {
   window.addEventListener('resize', scheduleUpdate);
   window.addEventListener('pageshow', scheduleUpdate);
   document.fonts.ready.then(scheduleUpdate);
+  if (isAdultHomepage && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(scheduleUpdate).observe(floatingActions);
+  }
   updateFloatingActions();
 }
 if (isAdultHomepage) {
